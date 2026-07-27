@@ -1,0 +1,16 @@
+dataset_root: datasets/mvtec
+category: bottle
+model_name: facebook/dinov2-small
+seed: 42
+lambda_low_rank: 10.0
+lambda_sparse: 8.0
+num_iterations: 20
+memory_bank_path: results/normal_memory.pt
+shifts:
+  brightness: 1.5
+  contrast: 1.5
+  blur: 2.0
+  noise: 20.0
+image_scoring_rule: max
+device: auto
+cache_dir: results/cache

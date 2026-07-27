@@ -1,0 +1,9 @@
+dataset_root: CHANGE_ME
+normal_train_dir: CHANGE_ME
+test_manifest: CHANGE_ME.csv
+model_name: facebook/dinov2-small
+memory_bank_path: results/memory_banks/aebad_dino.pt
+lambda_low_rank: 10.0
+lambda_sparse: 8.0
+num_iterations: 20
+seed: 42
