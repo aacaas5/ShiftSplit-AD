@@ -1,0 +1,79 @@
+experiment,subset,method,metric,value,ci_lower,ci_upper,delta_vs_raw
+MVTec multi-category,bottle clean,Raw,AUROC,1.0,,,0.0
+MVTec multi-category,bottle clean,S-only ShiftSplit,AUROC,0.9825396825396826,,,-0.0174603174603174
+MVTec multi-category,bottle noise,Raw,AUROC,0.7420634920634921,,,0.0
+MVTec multi-category,bottle noise,S-only ShiftSplit,AUROC,0.9865079365079366,,,0.2444444444444444
+MVTec multi-category,cable clean,Raw,AUROC,0.9763868065967016,,,0.0
+MVTec multi-category,cable clean,S-only ShiftSplit,AUROC,0.8958020989505248,,,-0.0805847076461768
+MVTec multi-category,cable noise,Raw,AUROC,0.967391304347826,,,0.0
+MVTec multi-category,cable noise,S-only ShiftSplit,AUROC,0.9096701649175412,,,-0.0577211394302847
+MVTec multi-category,hazelnut clean,Raw,AUROC,0.9978571428571428,,,0.0
+MVTec multi-category,hazelnut clean,S-only ShiftSplit,AUROC,0.91,,,-0.0878571428571428
+MVTec multi-category,hazelnut noise,Raw,AUROC,0.9964285714285714,,,0.0
+MVTec multi-category,hazelnut noise,S-only ShiftSplit,AUROC,0.8975,,,-0.0989285714285714
+MVTec multi-category,metal_nut clean,Raw,AUROC,0.998533724340176,,,0.0
+MVTec multi-category,metal_nut clean,S-only ShiftSplit,AUROC,0.9379276637341154,,,-0.0606060606060605
+MVTec multi-category,metal_nut noise,Raw,AUROC,0.998533724340176,,,0.0
+MVTec multi-category,metal_nut noise,S-only ShiftSplit,AUROC,0.9389051808406648,,,-0.0596285434995113
+MVTec multi-category,wood clean,Raw,AUROC,0.9833333333333334,,,0.0
+MVTec multi-category,wood clean,S-only ShiftSplit,AUROC,0.9096491228070176,,,-0.0736842105263159
+MVTec multi-category,wood noise,Raw,AUROC,0.98859649122807,,,0.0
+MVTec multi-category,wood noise,S-only ShiftSplit,AUROC,0.8263157894736842,,,-0.1622807017543859
+Held-out fusion,cable clean,raw,AUROC,0.9763868065967016,,,0.0
+Held-out fusion,cable clean,S_only,AUROC,0.8958020989505248,,,-0.08058470764617687
+Held-out fusion,cable clean,fusion_0.75,AUROC,0.9460269865067464,,,-0.030359820089955192
+Held-out fusion,cable noise,raw,AUROC,0.967391304347826,,,0.0
+Held-out fusion,cable noise,S_only,AUROC,0.9096701649175412,,,-0.057721139430284896
+Held-out fusion,cable noise,fusion_0.75,AUROC,0.9389055472263867,,,-0.028485757121439303
+Held-out fusion,hazelnut clean,raw,AUROC,0.9978571428571428,,,0.0
+Held-out fusion,hazelnut clean,S_only,AUROC,0.91,,,-0.08785714285714274
+Held-out fusion,hazelnut clean,fusion_0.75,AUROC,0.9707142857142856,,,-0.027142857142857135
+Held-out fusion,hazelnut noise,raw,AUROC,0.9964285714285714,,,0.0
+Held-out fusion,hazelnut noise,S_only,AUROC,0.8975,,,-0.09892857142857148
+Held-out fusion,hazelnut noise,fusion_0.75,AUROC,0.9546428571428572,,,-0.041785714285714204
+Held-out fusion,metal_nut clean,raw,AUROC,0.998533724340176,,,0.0
+Held-out fusion,metal_nut clean,S_only,AUROC,0.9379276637341154,,,-0.06060606060606055
+Held-out fusion,metal_nut clean,fusion_0.75,AUROC,0.9853372434017597,,,-0.0131964809384163
+Held-out fusion,metal_nut noise,raw,AUROC,0.998533724340176,,,0.0
+Held-out fusion,metal_nut noise,S_only,AUROC,0.9389051808406648,,,-0.05962854349951119
+Held-out fusion,metal_nut noise,fusion_0.75,AUROC,0.9858260019550342,,,-0.012707722385141729
+Held-out fusion,wood clean,raw,AUROC,0.9833333333333334,,,0.0
+Held-out fusion,wood clean,S_only,AUROC,0.9096491228070176,,,-0.0736842105263158
+Held-out fusion,wood clean,fusion_0.75,AUROC,0.9938596491228072,,,0.010526315789473828
+Held-out fusion,wood noise,raw,AUROC,0.98859649122807,,,0.0
+Held-out fusion,wood noise,S_only,AUROC,0.8263157894736842,,,-0.1622807017543858
+Held-out fusion,wood noise,fusion_0.75,AUROC,0.9710526315789474,,,-0.01754385964912264
+AeBAD-S real shift,overall,S_only,AUROC,0.7294115557450135,0.7034192686765456,0.755560634476895,0.05141116498818854
+AeBAD-S real shift,overall,S_only,AUPRC,0.8464558695448399,0.8239847187193283,0.8686221471577004,0.041241902603886604
+AeBAD-S real shift,overall,fusion_0.75,AUROC,0.7084190334097085,0.6828187860997011,0.7361136254034211,0.03041864265288352
+AeBAD-S real shift,overall,fusion_0.75,AUPRC,0.8252992294264698,0.7997007935448776,0.8517381106578998,0.020085262485516564
+AeBAD-S real shift,overall,raw,AUROC,0.6780003907568249,0.6492541828270278,0.7063669597623057,0.0
+AeBAD-S real shift,overall,raw,AUPRC,0.8052139669409533,0.7792110174574841,0.8327767590854329,0.0
+AeBAD-S paired bootstrap,S_only - raw,S_only - raw,Delta AUROC,0.0514111649881885,0.0238012789546259,0.0808326368407623,0.0514111649881885
+AeBAD-S paired bootstrap,S_only - raw,S_only - raw,Delta AUPRC,0.0412419026038866,0.0169522426909755,0.064952580442041,0.0412419026038866
+AeBAD-S paired bootstrap,fusion_0.75 - raw,fusion_0.75 - raw,Delta AUROC,0.0304186426528835,0.0103715661876696,0.0516952998108121,0.0304186426528835
+AeBAD-S paired bootstrap,fusion_0.75 - raw,fusion_0.75 - raw,Delta AUPRC,0.0200852624855165,0.0028345599195021,0.0379760691405976,0.0200852624855165
+AeBAD-S defect breakdown,ablation,S_only,AUROC,0.6610312764158919,,,0.1254075594734937
+AeBAD-S defect breakdown,ablation,S_only,AUPRC,0.3775580427792208,,,0.1278453025210363
+AeBAD-S defect breakdown,ablation,fusion_0.75,AUROC,0.6271827074024876,,,0.09155899046008942
+AeBAD-S defect breakdown,ablation,fusion_0.75,AUPRC,0.3280787723548523,,,0.07836603209666779
+AeBAD-S defect breakdown,ablation,raw,AUROC,0.5356237169423982,,,0.0
+AeBAD-S defect breakdown,ablation,raw,AUPRC,0.2497127402581845,,,0.0
+AeBAD-S defect breakdown,breakdown,S_only,AUROC,0.7795856336455556,,,-0.10977606848210408
+AeBAD-S defect breakdown,breakdown,S_only,AUPRC,0.6802641540151152,,,-0.11287235399252904
+AeBAD-S defect breakdown,breakdown,fusion_0.75,AUROC,0.7869673097202408,,,-0.10239439240741888
+AeBAD-S defect breakdown,breakdown,fusion_0.75,AUPRC,0.6830252584495368,,,-0.11011124955810747
+AeBAD-S defect breakdown,breakdown,raw,AUROC,0.8893617021276596,,,0.0
+AeBAD-S defect breakdown,breakdown,raw,AUPRC,0.7931365080076442,,,0.0
+AeBAD-S defect breakdown,fracture,S_only,AUROC,0.71097004354441,,,0.11952153612087502
+AeBAD-S defect breakdown,fracture,S_only,AUPRC,0.6384921740063998,,,0.1690400518153109
+AeBAD-S defect breakdown,fracture,fusion_0.75,AUROC,0.6804312470489481,,,0.08898273962541314
+AeBAD-S defect breakdown,fracture,fusion_0.75,AUPRC,0.5801399690283892,,,0.11068784683730026
+AeBAD-S defect breakdown,fracture,raw,AUROC,0.5914485074235349,,,0.0
+AeBAD-S defect breakdown,fracture,raw,AUPRC,0.4694521221910889,,,0.0
+AeBAD-S defect breakdown,groove,S_only,AUROC,0.7378953107960741,,,0.10496183206106857
+AeBAD-S defect breakdown,groove,S_only,AUPRC,0.5837651225876225,,,0.1749929787172535
+AeBAD-S defect breakdown,groove,fusion_0.75,AUROC,0.7037389001402087,,,0.07080542140520318
+AeBAD-S defect breakdown,groove,fusion_0.75,AUPRC,0.5107243024350875,,,0.10195215856471851
+AeBAD-S defect breakdown,groove,raw,AUROC,0.6329334787350055,,,0.0
+AeBAD-S defect breakdown,groove,raw,AUPRC,0.408772143870369,,,0.0

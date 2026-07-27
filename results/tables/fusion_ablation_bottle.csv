@@ -1,0 +1,17 @@
+category,condition,method,auroc
+bottle,clean,raw,1.0
+bottle,clean,L_only,1.0
+bottle,clean,S_only,0.9825396825396826
+bottle,clean,fusion_alpha_0.00,1.0
+bottle,clean,fusion_alpha_0.25,1.0
+bottle,clean,fusion_alpha_0.50,1.0
+bottle,clean,fusion_alpha_0.75,0.9992063492063492
+bottle,clean,fusion_alpha_1.00,0.9825396825396826
+bottle,noise,raw,0.7420634920634921
+bottle,noise,L_only,0.6325396825396826
+bottle,noise,S_only,0.9865079365079366
+bottle,noise,fusion_alpha_0.00,0.6325396825396826
+bottle,noise,fusion_alpha_0.25,0.6277777777777778
+bottle,noise,fusion_alpha_0.50,0.7285714285714284
+bottle,noise,fusion_alpha_0.75,0.9595238095238094
+bottle,noise,fusion_alpha_1.00,0.9865079365079366
