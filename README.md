@@ -1342,6 +1342,7 @@ The experiments were developed and executed using GPU acceleration.
 
 Primary development environment:
 
+
 ```text
 Python:
 3.12.10
