@@ -1,0 +1,19 @@
+\section{Experimental Setup}
+
+\subsection{Development and Evaluation Protocol}
+
+Protocol transparency is essential because several design choices arose during exploration. MVTec Bottle is the development and diagnostic category. The thresholds $\lambda_L=10$ and $\lambda_S=8$ arose from a Bottle residual study; top-5 image aggregation was motivated by a Bottle scoring ablation; and fusion weight $\alpha=0.75$ was selected on Bottle. Bottle test labels therefore informed development, and Bottle results are not presented as untouched generalization.
+
+After these choices, Cable, Hazelnut, Metal Nut, and Wood are treated as held-out MVTec categories for the fusion experiment. AeBAD-S is subsequently evaluated with the same decomposition, aggregation, and fusion settings and without AeBAD-specific retuning. This sequence supports transfer-oriented evidence, but it is not equivalent to a preregistered benchmark evaluation.
+
+\subsection{Datasets}
+
+MVTec AD~\cite{bergmann2019mvtec} provides normal-only training images and test images with pixel masks for 15 object and texture categories. The completed multi-category experiments use Bottle, Cable, Hazelnut, Metal Nut, and Wood. For the controlled shift protocol, only normal test images are transformed while defects remain clean, isolating false-positive pressure. The symmetric protocol transforms both classes.
+
+AeBAD-S~\cite{zhang2023aebad} is the real-domain-shift benchmark. The executed protocol uses 521 normal training images to build a $133{,}376\times384$ patch memory. The test set contains 1,639 images: 490 normal and 1,149 anomalous, divided into ablation (169), breakdown (329), fracture (389), and groove (262). These counts are verified from the saved per-image prediction file.
+
+\subsection{Shifts, Baselines, and Metrics}
+
+Synthetic diagnostics apply brightness and contrast factors, Gaussian blur, and pixelwise Gaussian noise. The main Bottle comparison uses noise standard deviation 20. A severity sweep and eight noise seeds probe stability. The raw baseline is exact DINOv2-small nearest-normal patch matching. The S-only method uses $\lVert\Smat_i\rVert_2$, and fusion combines $\Lmat$ and $\Smat$ with $\alpha=0.75$. A PatchCore-style DINO coreset baseline is included only as a diagnostic implementation; it should not be interpreted as a canonical reproduction of PatchCore~\cite{roth2022patchcore}.
+
+Image-level performance is measured by AUROC and, for AeBAD-S, AUPRC. Localization uses pixel AUROC and AUPRC after bilinear upsampling from the $16\times16$ patch grid. AeBAD marginal confidence intervals use 2,000 nonparametric bootstrap resamples. Direct comparisons use 5,000 paired bootstrap resamples, with the same resampled image indices applied to both methods. We report the empirical distribution of paired differences and avoid interpreting an empirical zero tail count as a literal probability of zero.

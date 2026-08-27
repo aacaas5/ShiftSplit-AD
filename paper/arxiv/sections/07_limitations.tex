@@ -1,0 +1,13 @@
+\section{Limitations}
+
+The study uses one frozen backbone, DINOv2-small, so the findings may depend on its representation and preprocessing. The five MVTec categories do not cover the full benchmark, and Bottle was heavily used during development. The held-out labels were not used to choose $\alpha$, but the overall research process is exploratory rather than preregistered.
+
+The decomposition parameters are fixed and manually motivated. They do not adapt to category, domain, defect scale, or memory quality. The alternating proximal procedure also leaves nonzero reconstruction error, and no theoretical recovery guarantee applies to these feature residuals.
+
+AeBAD-S supplies real domain variation, but it represents one component family and one data collection setting. More real-shift datasets are needed. The AeBAD analysis is image-level; a corresponding real-shift localization study is not reported.
+
+Localization on Bottle degrades substantially under S-only scoring. The $16\times16$ patch grid and bilinear upsampling already limit boundary precision, while the decomposition removes correlated defect structure. Large/global defects, sparse reflections, dense sensor noise, and viewpoint changes may violate the working spatial intuition in different ways.
+
+The normal memory uses exact patch retrieval and can be expensive. Chunked distance computation controls peak memory but not asymptotic work. Global nearest-neighbor patch retrieval does not enforce spatial correspondence, so a test patch may match a normal patch from a different object location; this may increase tolerance to pose variation but can also suppress spatially meaningful anomalies.
+
+The study focuses on mechanism analysis rather than broad state-of-the-art comparison; several recent distribution-shift and subspace-based methods are discussed but not reproduced under the same protocol. Finally, the PatchCore-style DINO coreset baseline in the repository is useful diagnostically but is not a canonical PatchCore reproduction and is therefore not used to make broad comparative claims.

@@ -1,0 +1,43 @@
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Datasets / downloaded archives
+datasets/
+*.zip
+*.tar
+*.tar.gz
+*.tar.xz
+
+# Large generated model / memory files
+results/memory_banks/
+*.pt
+*.pth
+*.ckpt
+
+# OS metadata
+.DS_Store
+._*
+__MACOSX/
+Thumbs.db
+
+# LaTeX temporary build files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.run.xml
+*.bcf
+
+# Keep final PDFs
+!paper/main.pdf
+!paper/arxiv/main.pdf
+

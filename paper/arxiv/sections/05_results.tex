@@ -1,0 +1,60 @@
+\section{Results}
+
+\subsection{Real Domain Shift on AeBAD-S}
+
+\input{tables/aebad_overall}
+
+Table~\ref{tab:aebad-overall} gives the principal real-shift result. S-only \method{} raises AUROC by 0.0514 and AUPRC by 0.0412 over raw residual scoring. Its marginal 95\% bootstrap intervals are [0.7034, 0.7556] for AUROC and [0.8240, 0.8686] for AUPRC, compared with [0.6493, 0.7064] and [0.7792, 0.8328] for raw scoring.
+
+The paired bootstrap is more directly relevant to improvement. For S-only minus raw, the AUROC difference is 0.0514 with a 95\% interval of [0.0238, 0.0808]; the AUPRC difference is 0.0412 with [0.0170, 0.0650]. Every one of 5,000 saved AUROC resamples had a positive difference, while 99.94\% of AUPRC resamples were positive. These are empirical bootstrap frequencies, not proof that the population probability of non-improvement is zero.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/results/fig1_aebad_overall_auroc.pdf}
+\caption{AeBAD-S image AUROC with marginal 95\% bootstrap intervals. Both decomposition scores improve over raw residual ranking, with S-only highest.}
+\label{fig:aebad-overall}
+\end{figure}
+
+\input{tables/aebad_defects}
+
+The aggregate gain is heterogeneous (Table~\ref{tab:aebad-defects}). S-only improves both metrics for ablation, fracture, and groove, but breakdown AUROC falls from 0.8894 to 0.7796 and AUPRC from 0.7931 to 0.6803. Fusion is also below raw on breakdown. Thus, the overall improvement does not justify a universal claim across defect morphologies.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/results/fig2_aebad_defect_breakdown.pdf}
+\caption{AeBAD-S image AUROC by defect type. Breakdown is the central negative case: residual structure useful to the raw detector is suppressed by decomposition.}
+\label{fig:aebad-types}
+\end{figure}
+
+\subsection{Held-Out MVTec Categories}
+
+\input{tables/mvtec_heldout}
+
+The held-out MVTec results reverse the AeBAD ordering (Table~\ref{tab:heldout}). Raw DINO residuals are already near ceiling under clean and noise-20 conditions. S-only filtering removes useful evidence, reducing the four-category mean by 0.0757 clean and 0.0946 under noise. Fusion recovers much of this loss, reaching 0.9740 and 0.9626, but remains below raw on average. Wood clean is the only category/condition in which fusion exceeds raw (0.9939 versus 0.9833).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.485\textwidth]{figures/results/fig3_mvtec_heldout_clean.pdf}\hfill
+\includegraphics[width=.485\textwidth]{figures/results/fig4_mvtec_heldout_noise.pdf}
+\caption{Held-out MVTec image AUROC after Bottle selection of $\alpha=0.75$. Left: clean. Right: Gaussian noise with standard deviation 20. Fusion consistently retains more defect evidence than S-only, but raw scoring remains strongest in seven of eight category/condition comparisons.}
+\label{fig:heldout}
+\end{figure*}
+
+Across all five evaluated MVTec categories, including Bottle, mean clean AUROC is 0.9912 raw versus 0.9272 S-only. Mean noise AUROC is 0.9386 raw versus 0.9118 S-only. Bottle is the exception driving the apparent synthetic-shift benefit: under top-5 noise-20 scoring, it improves from 0.7421 to 0.9865.
+
+\subsection{Bottle Diagnostics and Ablations}
+
+\input{tables/ablations}
+
+Component ablation supports the trade-off interpretation. On Bottle, raw $\R$ and low-rank $\Lmat$ both achieve 1.0000 clean AUROC, while $\Smat$ reaches 0.9825 and the remainder $\Emat$ 0.5325. Under noise-20, $\Smat$ reaches 0.9865, compared with 0.7421 for $\R$, 0.6325 for $\Lmat$, and 0.5079 for $\Emat$. The useful defect signal is therefore not confined to $\Smat$, even though $\Smat$ is most robust in this corruption.
+
+Noise-seed results show that Bottle improvement is not attributable to one draw. Across eight seeds, at standard deviations 10, 20, and 30, raw mean AUROC is 0.5862, 0.6452, and 0.5875, whereas S-only reaches 0.9522, 0.9576, and 0.9472. In the symmetric noise-20 protocol, which shifts both normal and defective images, raw/S-only AUROC is 0.7262/0.9198. Under controlled noise-20, a threshold calibrated to 5\% clean-normal false-positive rate produces a raw false-positive rate of 1.00 and S-only rate of 0.05. These Bottle diagnostics explain why sparse filtering helps: noise broadly elevates raw evidence on normal images.
+
+The same filtering harms localization. The per-image CSV averages over 63 Bottle defects give pixel AUROC 0.9815 raw versus 0.8964 S-only, and pixel AUPRC 0.7357 versus 0.3951. The result is consistent with defect residuals being partly assigned to $\Lmat$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.92\textwidth]{figures/qualitative/shiftsplit_decomposition.png}
+\caption{Bottle development visualization for a clean normal, noisy normal, and real defect. Noise creates broad raw activity that is largely absorbed outside $\Smat$. The defect also has substantial low-rank structure, illustrating why S-only scoring can lose detection and localization information. This figure is diagnostic rather than evidence of a universal component semantics.}
+\label{fig:decomposition}
+\end{figure*}

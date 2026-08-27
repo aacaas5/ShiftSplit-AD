@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\caption{Mean image AUROC over four held-out MVTec categories after choosing $\alpha=0.75$ on Bottle. Noise uses Gaussian standard deviation 20.}
+\label{tab:heldout}
+\small
+\begin{tabular}{lcc}
+\toprule
+Method & Clean & Noise \\
+\midrule
+Raw residual & \textbf{0.9890} & \textbf{0.9877} \\
+S-only \method{} & 0.9133 & 0.8931 \\
+Fusion ($\alpha=0.75$) & 0.9740 & 0.9626 \\
+\bottomrule
+\end{tabular}
+\end{table}

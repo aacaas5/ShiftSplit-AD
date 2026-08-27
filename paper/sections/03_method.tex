@@ -1,0 +1,73 @@
+\section{Method}
+
+\subsection{Frozen Patch Features and Normal Memory}
+
+Let a frozen DINOv2-small encoder map an image to $P=256$ patch embeddings $\{\mathbf{z}_i\}_{i=1}^{P}$, arranged on a $16\times16$ grid. Each embedding has dimension $D=384$. All patch embeddings from normal training images form a memory bank $\mathcal{M}\subset\mathbb{R}^{D}$. No anomalous test image enters this memory.
+
+For a test patch, exact Euclidean nearest-neighbor matching gives
+\begin{equation}
+ \mathbf{m}_i^*=\arg\min_{\mathbf{m}\in\mathcal{M}}
+ \lVert\mathbf{z}_i-\mathbf{m}\rVert_2.
+\end{equation}
+The residual and raw patch anomaly score are
+\begin{equation}
+ \mathbf{r}_i=\mathbf{z}_i-\mathbf{m}_i^*,\qquad
+ a_i^R=\lVert\mathbf{r}_i\rVert_2.
+\end{equation}
+Stacking rows yields $\R=[\mathbf{r}_1^\top;\ldots;\mathbf{r}_P^\top]\in\mathbb{R}^{P\times D}$.
+
+\subsection{ShiftSplit Decomposition}
+
+Using a classical low-rank/sparse regularization pattern~\cite{candes2011rpca}, we seek an approximate per-test-image decomposition $\R\approx\Lmat+\Smat$ through
+\begin{equation}
+\min_{\Lmat,\Smat}\ \frac{1}{2}\lVert\R-\Lmat-\Smat\rVert_F^2
++\lambda_L\lVert\Lmat\rVert_*
++\lambda_S\sum_{i=1}^{P}\lVert\Smat_i\rVert_2.
+\label{eq:objective}
+\end{equation}
+The nuclear norm encourages correlated residual structure to concentrate in a low-dimensional subspace. The row-group penalty encourages only a subset of spatial patches to remain active in $\Smat$.
+
+Starting from zeros, the implementation alternates for a fixed number of iterations:
+\begin{align}
+ \Lmat &\leftarrow \operatorname{SVT}_{\lambda_L}(\R-\Smat),\\
+ \Smat_i &\leftarrow \left(1-\frac{\lambda_S}{\lVert(\R-\Lmat)_i\rVert_2}\right)_+
+ (\R-\Lmat)_i.
+\end{align}
+$\operatorname{SVT}$ soft-thresholds singular values. The second update is group soft thresholding. The remaining reconstruction component is $\Emat=\R-\Lmat-\Smat$. We use $\lambda_L=10$, $\lambda_S=8$, and 20 iterations throughout the locked evaluations.
+
+\subsection{Scoring and Fusion}
+
+Sparse-only patch scores are $a_i^S=\lVert\Smat_i\rVert_2$. We also study a patch-level fusion
+\begin{equation}
+ a_i(\alpha)=\alpha\lVert\Smat_i\rVert_2+(1-\alpha)\lVert\Lmat_i\rVert_2.
+\end{equation}
+The image score for all final experiments is the mean of the five largest patch scores. Bottle experiments motivated top-5 aggregation and selected $\alpha=0.75$ as a development choice. This weight is fixed for the four held-out MVTec categories and AeBAD-S; it is not claimed to be universally optimal.
+
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=5mm and 5mm,
+  box/.style={draw,rounded corners,align=center,minimum height=8mm,minimum width=19mm,fill=blue!5,font=\small},
+  split/.style={draw,rounded corners,align=center,minimum height=8mm,minimum width=18mm,fill=orange!10,font=\small},
+  arrow/.style={-{Latex[length=2mm]},thick}
+]
+\node[box] (image) {Input\\image};
+\node[box,right=of image] (dino) {Frozen\\DINOv2};
+\node[box,right=of dino] (features) {$16\!\times\!16$ patch\\features $\mathbf{z}_i$};
+\node[box,right=of features] (nn) {Nearest normal\\memory match};
+\node[box,right=of nn] (residual) {Residual matrix\\$\R\in\mathbb{R}^{256\times384}$};
+\node[split,right=of residual,yshift=6mm] (low) {Low-rank $\Lmat$};
+\node[split,right=of residual,yshift=-6mm] (sparse) {Row-sparse $\Smat$};
+\node[box,right=11mm of sparse] (patch) {Sparse or fused\\patch scores};
+\node[box,right=of patch] (topk) {Top-5\\mean};
+\node[box,right=of topk] (score) {Image anomaly\\score};
+\draw[arrow] (image)--(dino); \draw[arrow] (dino)--(features); \draw[arrow] (features)--(nn); \draw[arrow] (nn)--(residual);
+\draw[arrow] (residual)--(low); \draw[arrow] (residual)--(sparse);
+\draw[arrow] (low.east)--++(5mm,0)|-(patch.north west); \draw[arrow] (sparse)--(patch);
+\draw[arrow] (patch)--(topk); \draw[arrow] (topk)--(score);
+\end{tikzpicture}
+}
+\caption{\method{} pipeline. Frozen patch features are matched to a normal-only memory. The resulting residual matrix is decomposed and reweighted before top-5 image aggregation. The decomposition components are structural variables, not guaranteed semantic labels for shift and defect.}
+\label{fig:method}
+\end{figure*}

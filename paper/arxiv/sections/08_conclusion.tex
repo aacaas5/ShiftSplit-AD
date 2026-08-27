@@ -1,0 +1,5 @@
+\section{Conclusion}
+
+We investigated whether structured decomposition of frozen nearest-normal patch residuals can reduce domain-shift-induced anomaly evidence. \method{} separates a residual matrix into low-rank and row-sparse components and scores the sparse component or a low-rank/sparse fusion. The results reject a simple semantic split between shift and defect. Instead, they expose a trade-off: aggressive sparse scoring can suppress broad nuisance activity, but it can also discard correlated defect information.
+
+With Bottle-derived settings fixed, S-only scoring improves AeBAD-S AUROC from 0.6780 to 0.7294 and AUPRC from 0.8052 to 0.8465, with positive paired bootstrap intervals. At the same time, it underperforms raw scoring on held-out MVTec averages, hurts AeBAD breakdown, and degrades Bottle localization. The appropriate conclusion is therefore conditional rather than universal. Structured residual filtering is promising when domain variation strongly contaminates raw residuals; reliable deployment will require a principled mechanism for balancing shift suppression against defect preservation.

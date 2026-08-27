@@ -1,0 +1,16 @@
+\section{Discussion}
+
+\paragraph{Low rank is not a domain label.}
+Dataset diagnostics show that 90\% of residual spectral energy requires on average 67.55 singular components for clean Bottle normals, 48.10 for noisy normals, and 42.92 for real defects. Defects are at least as spectrally concentrated as the synthetic shift under this diagnostic. Consequently, singular-value concentration alone cannot distinguish shift from defect, and the components should not be assigned fixed semantics.
+
+\paragraph{Spatial breadth is useful but conditional.}
+The number of patches required for 80\% of residual energy averages 158.5 for clean normals, 173.9 for noisy normals, and 142.4 for defects. Noise is spatially broader in this development setting. Row shrinkage exploits that distinction and explains the large Bottle noise gain. But this is a tendency, not an invariant: large defects can be broad, and local glare or reflection can be spatially sparse.
+
+\paragraph{Suppression versus preservation.}
+The method's behavior is best understood as reweighting. S-only scoring suppresses broad correlated evidence aggressively. This helps on AeBAD-S overall and on three defect groups, suggesting that domain-induced residual structure interferes with ranking there. It hurts held-out MVTec and AeBAD breakdown, where the raw representation already separates classes or where the removed component contains useful defect information. Fusion moves toward a compromise: it consistently improves over S-only on held-out MVTec averages, yet retains less shift suppression than S-only on AeBAD-S.
+
+\paragraph{What the bootstrap establishes.}
+The paired intervals indicate that the observed AeBAD-S aggregate improvement is stable to resampling this test set. They do not establish universality across future domains, defect mixtures, or alternative development choices. Defect-type decomposition is particularly important because a positive aggregate difference coexists with a large negative difference for breakdown.
+
+\paragraph{Practical implication.}
+Residual decomposition may be most useful as a robustness control when normal validation data reveals domain-induced false positives. Deploying S-only scoring by default is not supported. A safer future system could adapt the mixture of raw, low-rank, and sparse evidence using normal calibration data or an explicit estimate of shift severity, without consulting anomalous evaluation labels.

@@ -1,0 +1,48 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[a4paper,margin=0.72in,columnsep=0.24in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit}
+
+\newcommand{\method}{ShiftSplit-AD}
+\newcommand{\R}{\mathbf{R}}
+\newcommand{\Lmat}{\mathbf{L}}
+\newcommand{\Smat}{\mathbf{S}}
+\newcommand{\Emat}{\mathbf{E}}
+
+\title{ShiftSplit-AD: Separating Domain Shift from Defects in Foundation-Feature Visual Anomaly Detection}
+\author{
+MUHAMATHU AMEER ALI AACAAS MUHAMATH\\
+Department of Electrical Engineering\\
+University of Moratuwa\\
+Moratuwa, Sri Lanka\\
+\texttt{muhamathmaaa.23@uom.lk}
+}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Visual anomaly detectors based on frozen foundation-model features commonly score distances from test patches to a memory of normal features. Benign acquisition changes can also enlarge these distances, confounding domain variation with defects. We investigate whether structured decomposition of nearest-normal DINOv2 residuals can suppress shift-induced evidence while retaining unseen defects. \method{} decomposes the patch residual matrix into low-rank and row-sparse components and scores the sparse component, with an optional low-rank/sparse fusion. The experiments expose a central trade-off rather than a universal separation: genuine defects can contain correlated, low-dimensional structure, so filtering broad residual activity may also remove defect information. On AeBAD-S, using settings fixed after Bottle development, sparse-only scoring improves image AUROC from 0.6780 to 0.7294 and AUPRC from 0.8052 to 0.8465. Paired bootstrap 95\% intervals for the improvements are [0.0238, 0.0808] and [0.0170, 0.0650], respectively. However, sparse-only scoring reduces mean clean AUROC from 0.9890 to 0.9133 on four held-out MVTec categories and degrades Bottle localization. These findings show that residual decomposition can help when domain shift strongly contaminates anomaly evidence, but preserving defect structure remains the limiting problem.
+\end{abstract}
+
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_method}
+\input{sections/04_experiments}
+\input{sections/05_results}
+\input{sections/06_discussion}
+\input{sections/07_limitations}
+\input{sections/08_conclusion}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

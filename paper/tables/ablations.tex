@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\caption{Bottle development ablations using top-5 scoring. Localization values are means of the 63 per-image metrics saved in the result CSV.}
+\label{tab:ablations}
+\setlength{\tabcolsep}{3.5pt}
+\scriptsize
+\begin{tabular}{lcc}
+\toprule
+Experiment / method & Raw & S-only \\
+\midrule
+Clean image AUROC & \textbf{1.0000} & 0.9825 \\
+Noise-20 image AUROC & 0.7421 & \textbf{0.9865} \\
+Pixel AUROC (mean) & \textbf{0.9815} & 0.8964 \\
+Pixel AUPRC (mean) & \textbf{0.7357} & 0.3951 \\
+\bottomrule
+\end{tabular}
+\end{table}
